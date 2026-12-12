@@ -11,7 +11,8 @@
   The app's `app-ads.txt` is built beside it with the line AdMob shows (the user, 2026-12-10): same publisher ID.
   AdSense's first review refused the site for "ads on screens without publisher-content" (the user, 2026-12-11): the
   front page's build now has reading pages, and the site build serves every page of it at `/<name>/` (published
-  2026-12-11); the user requested the new review (2026-12-11).
+  2026-12-11); the user requested the new review (2026-12-11). AdSense (the user, 2026-12-12): "Getting ready",
+  `ads.txt` Authorized.
   2. **Front page changes from `new.md` (2026-12-10), planned in the private repo; here, the site build follows.**
   **Decided (user, 2026-12-10): the library is no longer meant for public dev use; it is kept and maintained for
   this site until further notice; `/demo/` goes from the site (the demo stays in the repo for `npm run dev`).**
