@@ -35,6 +35,11 @@
   record) and `https://xploders.net/sitemap.xml` submitted. Optional: Bing Webmaster Tools can import it. Later (this quarter): an itch.io page for the browser game linking back
   (itch.io listings own the "free alien invasion browser game" searches), other game portals after that, and a
   beginner's tips page. Search volumes and rankings were not measured (no SEO tool connected).
+  5. **More weapons in the front page demo (the user, 2026-12-14).** The demo gains the game's newer primary
+  weapons, switched from the primary's button; the secondaries stay as they are. Waits on the game's work in
+  progress: when it is ready, this session reviews those weapons for the demo (details stay in the private repo);
+  the demo is built by the site session in the private repo; here, the site build and the publish follow. Also
+  waiting there: the Luxel Productions mission statement on the About page (the user, 2026-12-14).
 - **To watch: a flaky site browser test.** `npm run check` has failed one browser test twice in this session's
   runs (about 1 in 70; 2026-12-10), which one unknown: each rerun passed (105 of 105). Seen again (2026-12-11):
   "turning Auto off lets the sky burn out and stops the loop; Clear empties it", right after a long browser run in
