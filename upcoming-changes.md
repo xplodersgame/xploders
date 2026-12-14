@@ -3,8 +3,8 @@
 ## Phases (current and upcoming)
 
 - **Up next:** 0. **The front page demo's falls (from `new.md`, the user's report, 2026-12-14):** investigated and
-  planned in the private repo (details there); the demo was found to match the game, and a decision is open with the
-  user. Here, only publishing the site if it changes.
+  planned in the private repo (details there); the demo was found to match the game; the user chose (2026-12-14) that its
+  falls hurt more from higher up, on the demo only. Planned, not built yet. Here, only publishing the site if it changes.
   1. **Ads on the site** (from `new.md`, 2026-12-10): the front page gets ad slots and its links become
   buttons, planned and built in the private repo. Built here (2026-12-10): `scripts/build-site.js` writes `ads.txt`
   at the site root; published. The user verified the site in AdSense and requested its review (2026-12-10); AdSense
