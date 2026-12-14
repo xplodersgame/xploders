@@ -332,6 +332,7 @@
         font-size: 8px;
         line-height: 12px;
         letter-spacing: 0.04em;
+        white-space: nowrap;
         z-index: 1;
       }
       #bar .link {
@@ -366,6 +367,100 @@
       }
       #bar a.link:hover .label {
         color: #ffc23a;
+      }
+      /* the language: a button drawn as the links are, its flag over its code */
+      #bar #lang-open {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        font-family: inherit;
+        width: 44px;
+      }
+      #bar #lang-open .pic canvas {
+        width: 30px;
+        height: auto;
+        outline: 1px solid #2a3550;
+      }
+      #bar #lang-open:hover .label,
+      #bar #lang-open[aria-expanded='true'] .label {
+        color: #ffc23a;
+      }
+      /* the six languages: each its flag and its own name */
+      #lang-panel {
+        position: fixed;
+        right: 12px;
+        bottom: calc(var(--bar, 44px) + 8px);
+        z-index: 6;
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        gap: 8px;
+        padding: 12px;
+        background: #0b1220f2;
+        border: 1px solid #2a3550;
+        border-radius: 10px;
+      }
+      #lang-panel[hidden] {
+        display: none;
+      }
+      .lang-pick {
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        min-width: 84px;
+        padding: 8px 6px 6px;
+        border: 1px solid #2a3550;
+        border-radius: 8px;
+        background: #151826;
+        color: #e8ecf4;
+        font: 13px 'Pixelify Sans', system-ui, sans-serif;
+      }
+      .lang-pick .flag {
+        width: 40px;
+        height: 26px;
+        image-rendering: pixelated;
+      }
+      .lang-pick[aria-current='true'],
+      .lang-pick:focus-visible {
+        border-color: #ffc23a;
+        color: #ffc23a;
+      }
+      /* on the logo, a first visit: the flags under XPLODERS until one is picked */
+      #logo .logo-flags {
+        position: absolute;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 12px;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      #logo .logo-flags.on {
+        opacity: 1;
+      }
+      #logo .logo-flags .lang-pick {
+        min-width: 76px;
+        background: #0e1830;
+        cursor: pointer;
+      }
+      #logo .logo-flags .lang-pick .flag {
+        width: 60px;
+        height: 39px;
+      }
+      /* a narrow screen: three and three */
+      @media (max-width: 559px) {
+        #logo .logo-flags {
+          max-width: 290px;
+          margin: 0 auto;
+        }
+      }
+      #logo .logo-flags .lang-pick.on {
+        border-color: #ffc23a;
+        color: #ffc23a;
+        box-shadow: 0 0 0 2px #ffc23a55;
       }
       #howto {
         max-width: min(480px, calc(100% - 32px));
@@ -805,17 +900,34 @@
           justify-content: center;
         }
         .howto-open {
-          font-size: 14px;
-          padding: 8px 10px;
+          font-size: 13px;
+          padding: 8px 7px;
+          letter-spacing: 0;
         }
         /* four links beside HOW TO PLAY on one row */
         #bar .links {
           gap: 0;
         }
         #bar .link {
-          width: 54px;
-          font-size: 10.5px;
+          width: 52px;
+          font-size: 10px;
           letter-spacing: 0;
+        }
+        /* the flag alone (its code is in its name), so HOW TO PLAY and the five links keep to one row */
+        #bar #lang-open {
+          width: 34px;
+          justify-content: center;
+        }
+        #bar #lang-open .label {
+          display: none;
+        }
+        #bar #lang-open .pic canvas {
+          width: 26px;
+        }
+        #lang-panel {
+          left: 8px;
+          right: 8px;
+          justify-content: center;
         }
         #hint {
           top: 12%;
@@ -841,10 +953,10 @@
     </style>
   </head>
   <body>
-    <h1 class="visually-hidden">Xploders: a free pixel-art alien invasion game</h1>
+    <h1 class="visually-hidden" data-t="h1">Xploders: a free pixel-art alien invasion game</h1>
     <canvas id="town" aria-hidden="true"></canvas>
     <div id="hint" aria-hidden="true"><b>XPLODERS</b><span class="hint-line">Click the sky to fire. Save the town!</span><span class="hint-switch">Click the rocket below to switch weapons</span></div>
-    <div id="sky" role="img" aria-label="Aliens attacking a town; click or tap to fire the chosen weapon at them, hold to keep firing"></div>
+    <div id="sky" role="img" data-t-aria="sky" aria-label="Aliens attacking a town; click or tap to fire the chosen weapon at them, hold to keep firing"></div>
     <!-- development only (?dev): the scene, the drop rate, the alien level, a boss and a storm on demand -->
     <div class="controls dev-only">
       <label
@@ -866,7 +978,7 @@
     </div>
     <div id="boss" hidden>
       <span class="name">Durg: Skull Leader</span>
-      <span class="meter" role="meter" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100"><span class="fill"></span></span>
+      <span class="meter" role="meter" data-t-aria="boss.health" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100"><span class="fill"></span></span>
     </div>
     <!-- the play-the-game screen after a beaten boss (src/promo.js fills it) -->
     <div id="promo" hidden></div>
@@ -875,69 +987,74 @@
     <div id="aim" hidden></div>
     <footer id="bar">
       <span class="play-row">
-      <span class="weapons" role="group" aria-label="Weapons: the primary (its button switches it), then the secondary to throw">
+      <span class="weapons" role="group" data-t-aria="weapons.group" aria-label="Weapons: the primary (its button switches it), then the secondary to throw">
         <button id="w-primary" class="primary" type="button" data-weapon="rocket" aria-label="Primary weapon: Rocket, click or tap. Switch to the Flamethrower" title="Rocket: click or tap. Click to switch to the Flamethrower (Q)"><svg class="cycle" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM7 0h1v1h-1zM1 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1z"/></svg></button>
-        <button id="w-jug" type="button" aria-label="Jug-o-BOOM" title="Jug-o-BOOM: right-click, two-finger tap, or drag it to the sky"></button>
-        <button id="w-chicken" type="button" aria-label="Chicken" title="Chicken: right-click, two-finger tap, or drag it to the sky"></button>
-        <button id="w-cow" type="button" aria-label="Cow" title="Cow: right-click, two-finger tap, or drag it to the sky"></button>
+        <button id="w-jug" type="button" data-t-aria="weapon.jug" aria-label="Jug-o-BOOM" title="Jug-o-BOOM: right-click, two-finger tap, or drag it to the sky"></button>
+        <button id="w-chicken" type="button" data-t-aria="weapon.chicken" aria-label="Chicken" title="Chicken: right-click, two-finger tap, or drag it to the sky"></button>
+        <button id="w-cow" type="button" data-t-aria="weapon.cow" aria-label="Cow" title="Cow: right-click, two-finger tap, or drag it to the sky"></button>
       </span>
-      <button id="sound-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sound-panel" title="Sound (M mutes)"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" shape-rendering="crispEdges"><path class="cone" d="M2 6h3l4-3v10l-4-3H2z"/><path class="waves" d="M11 5h1v6h-1zM13 3h1v10h-1z"/><path class="cross" d="M11 6h1v1h-1zM12 7h1v1h-1zM13 8h1v1h-1zM14 9h1v1h-1zM14 6h1v1h-1zM13 7h1v1h-1zM12 8h1v1h-1zM11 9h1v1h-1z"/></svg><span class="visually-hidden">Sound</span></button>
+      <button id="sound-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sound-panel" data-t-title="sound.title" title="Sound (M mutes)"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" shape-rendering="crispEdges"><path class="cone" d="M2 6h3l4-3v10l-4-3H2z"/><path class="waves" d="M11 5h1v6h-1zM13 3h1v10h-1z"/><path class="cross" d="M11 6h1v1h-1zM12 7h1v1h-1zM13 8h1v1h-1zM14 9h1v1h-1zM14 6h1v1h-1zM13 7h1v1h-1zM12 8h1v1h-1zM11 9h1v1h-1z"/></svg><span class="visually-hidden" data-t="sound">Sound</span></button>
       </span>
-      <button id="howto-open" class="howto-open" type="button" aria-haspopup="dialog">HOW TO PLAY</button>
+      <button id="howto-open" class="howto-open" type="button" aria-haspopup="dialog" data-t="howto.bar">HOW TO PLAY</button>
       <span class="links">
-        <a id="guide" class="link" href="./guide/" aria-label="Game guide: weapons, aliens and tips"
-          ><span class="pic"><img src="./guide-grunt.png" alt="" width="22" height="32" /></span><span class="label">GUIDE</span></a
+        <!-- the language: its flag; a click opens the six to pick another (src/i18n.js, src/flags.js) -->
+        <button id="lang-open" class="link" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="lang-panel"
+          ><span class="pic"></span><span class="label"></span></button
         >
-        <span id="app-store" class="link" role="img" aria-label="Xploders: coming soon to the App Store" title="Coming soon to the App Store"
-          ><span class="pic"><span class="soon">SOON</span></span><span class="label">APP STORE</span></span
+        <a id="guide" class="link" href="./guide/" data-t-aria="guide.aria" aria-label="Game guide: weapons, aliens and tips"
+          ><span class="pic"><img src="./guide-grunt.png" alt="" width="22" height="32" /></span><span class="label" data-t="guide">GUIDE</span></a
         >
-        <a class="link" href="https://winuxnomacs.com" aria-label="Creator: Winux Nomacs, winuxnomacs.com"
-          ><span class="pic"><img src="./creator.png" alt="" width="24" height="24" /></span><span class="label">CREATOR</span></a
+        <span id="app-store" class="link" role="img" data-t-aria="store.aria" data-t-title="store.title" aria-label="Xploders: coming soon to the App Store" title="Coming soon to the App Store"
+          ><span class="pic"><span class="soon" data-t="soon">SOON</span></span><span class="label" data-t="store">APP STORE</span></span
         >
-        <a id="developer" class="link" href="https://luxel.tech/#productions" aria-label="Developer: Luxel Productions, luxel.tech"
-          ><span class="pic"></span><span class="label">DEVELOPER</span></a
+        <a class="link" href="https://winuxnomacs.com" data-t-aria="creator.aria" aria-label="Creator: Winux Nomacs, winuxnomacs.com"
+          ><span class="pic"><img src="./creator.png" alt="" width="24" height="24" /></span><span class="label" data-t="creator">CREATOR</span></a
+        >
+        <a id="developer" class="link" href="https://luxel.tech/#productions" data-t-aria="developer.aria" aria-label="Developer: Luxel Productions, luxel.tech"
+          ><span class="pic"></span><span class="label" data-t="developer">DEVELOPER</span></a
         >
       </span>
     </footer>
     <!-- the sound: one volume and a mute for the effects and the music, kept in the browser (src/sound.js) -->
-    <div id="sound-panel" role="dialog" aria-label="Sound" hidden>
-      <label for="volume">VOLUME <output id="volume-out" for="volume">50%</output></label>
+    <div id="sound-panel" role="dialog" data-t-aria="sound" aria-label="Sound" hidden>
+      <label for="volume"><span data-t="volume">VOLUME</span> <output id="volume-out" for="volume">50%</output></label>
       <input id="volume" type="range" min="0" max="100" step="5" value="50" />
       <button id="mute" type="button" aria-pressed="false">MUTE</button>
-      <p class="small">M mutes and unmutes.</p>
+      <p class="small" data-t="sound.keys">M mutes and unmutes.</p>
     </div>
+    <div id="lang-panel" role="dialog" data-t-aria="lang.choose" aria-label="Choose your language" hidden></div>
     <dialog id="howto" aria-labelledby="howto-title">
-      <h2 id="howto-title">HOW TO PLAY</h2>
-      <p>Click or tap the sky to fire your main weapon. Hold to keep firing.</p>
-      <p>
+      <h2 id="howto-title" data-t="howto">HOW TO PLAY</h2>
+      <p data-t="howto.fire">Click or tap the sky to fire your main weapon. Hold to keep firing.</p>
+      <p data-t="howto.switch">
         Click or tap the gold button at the bottom left, or press Q, to switch main weapon: the rocket, the flamethrower,
         the laser cannon or the assault rifle. The flamethrower and the laser fire for as long as you hold.
       </p>
-      <p>
+      <p data-t="howto.throw">
         Right-click, or tap with two fingers, to throw your secondary weapon: the Jug-o-BOOM, the chicken or the cow.
         Pick it below, or drag one from its button onto the sky.
       </p>
-      <p>Rockets, rounds and throws take a moment to arrive, so aim ahead of moving targets.</p>
-      <p>The speaker button sets the sound's volume; M mutes it.</p>
+      <p data-t="howto.lead">Rockets, rounds and throws take a moment to arrive, so aim ahead of moving targets.</p>
+      <p data-t="howto.sound">The speaker button sets the sound's volume; M mutes it.</p>
       <ul>
-        <li>The Jug-o-BOOM goes through armour and reaches a bomber.</li>
-        <li>The cow's steaks home in on fast flyers.</li>
-        <li>The chicken's eggs pop a support's bubbles.</li>
-        <li>A rocket frees a captive. Hit a chute and the alien drops.</li>
-        <li>Now and then a boss comes: hit it where it is open.</li>
+        <li data-t="tip.jug">The Jug-o-BOOM goes through armour and reaches a bomber.</li>
+        <li data-t="tip.cow">The cow's steaks home in on fast flyers.</li>
+        <li data-t="tip.chicken">The chicken's eggs pop a support's bubbles.</li>
+        <li data-t="tip.rocket">A rocket frees a captive. Hit a chute and the alien drops.</li>
+        <li data-t="tip.boss">Now and then a boss comes: hit it where it is open.</li>
       </ul>
-      <h3>The story</h3>
-      <p>
+      <h3 data-t="story">The story</h3>
+      <p data-t="story.1">
         On the way to school, one kid looked up and saw the aliens landing. A U-turn, a sprint home, the garage door
         flung open: the fireworks, the jug of who-knows-what and, somehow, the cow.
       </p>
-      <p>Now it's your turn. Throw anything you've got at them and take back Earth for good!</p>
-      <p>
+      <p data-t="story.2">Now it's your turn. Throw anything you've got at them and take back Earth for good!</p>
+      <p data-t-html="howto.more">
         More: the <a href="./guide/">game guide</a>, the <a href="./aliens/">aliens and bosses</a>, the
         <a href="./about/">story of Xploders</a>, and the <a href="./faq/">FAQ</a>.
       </p>
-      <p class="small">Xploders for iPhone and iPad: coming soon, now in testing. <a href="./privacy/">Privacy</a></p>
-      <form method="dialog"><button type="submit" autofocus>PLAY</button></form>
+      <p class="small" data-t-html="howto.app">Xploders for iPhone and iPad: coming soon, now in testing. <a href="./privacy/">Privacy</a></p>
+      <form method="dialog"><button type="submit" autofocus data-t="play">PLAY</button></form>
     </dialog>
     <script type="module" src="./battle.min.js"></script>
   </body>
