@@ -2,7 +2,10 @@
 
 ## Phases (current and upcoming)
 
-- **Up next:** 1. **Ads on the site** (from `new.md`, 2026-12-10): the front page gets ad slots and its links become
+- **Up next:** 0. **The front page demo's falls (from `new.md`, the user's report, 2026-12-14):** investigated and
+  planned in the private repo (details there); the demo was found to match the game, and a decision is open with the
+  user. Here, only publishing the site if it changes.
+  1. **Ads on the site** (from `new.md`, 2026-12-10): the front page gets ad slots and its links become
   buttons, planned and built in the private repo. Built here (2026-12-10): `scripts/build-site.js` writes `ads.txt`
   at the site root; published. The user verified the site in AdSense and requested its review (2026-12-10); AdSense
   shows the `ads.txt` status as Authorized (the user, 2026-12-10). The ad slots still wait on the site's approval.
@@ -37,7 +40,7 @@
   beginner's tips page. Search volumes and rankings were not measured (no SEO tool connected).
   5. **More weapons in the front page demo (the user, 2026-12-14). Done 2026-12-14:** the front page's primary
   button cycles the game's newer primaries (built and planned in the private repo, details there); published
-  (gh-pages 5687016). The About page's mission statement went live the same day. Publishing now refuses a battle
+  (gh-pages 5687016); then the assault rifle's rounds faster, as the user asked (gh-pages 0b530e7). The About page's mission statement went live the same day. Publishing now refuses a battle
   build older than the live one (`scripts/battle-guard.js`, merge abbf6b4).
 - **To watch: a flaky site browser test.** `npm run check` has failed one browser test twice in this session's
   runs (about 1 in 70; 2026-12-10), which one unknown: each rerun passed (105 of 105). Seen again (2026-12-11):
