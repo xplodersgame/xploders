@@ -2,13 +2,7 @@
 
 ## Phases (current and upcoming)
 
-- **Up next:** 0. **The front page in the game's six languages (the user, 2026-12-14):** planned in the private repo
-  (details there): a language picked by pixel flags on the logo splash on a first visit, the browser's language
-  highlighted, remembered; the chosen flag in the bar, left of Guide, to switch on the fly; one address for every
-  language. The reading pages and the privacy page follow after the game's release. Here, only publishing the site
-  once it is built. (Done before it, 2026-12-14: the front page demo's falls hurt more from higher up and a grunt
-  whose chute is hit falls alive, both on the demo only, from `new.md`; gh-pages 97640b1.)
-  1. **Ads on the site** (from `new.md`, 2026-12-10): the front page gets ad slots and its links become
+- **Up next:** 1. **Ads on the site** (from `new.md`, 2026-12-10): the front page gets ad slots and its links become
   buttons, planned and built in the private repo. Built here (2026-12-10): `scripts/build-site.js` writes `ads.txt`
   at the site root; published. The user verified the site in AdSense and requested its review (2026-12-10); AdSense
   shows the `ads.txt` status as Authorized (the user, 2026-12-10). The ad slots still wait on the site's approval.
@@ -54,6 +48,8 @@
 
 ## Done
 
+- **The front page in the game's six languages** (2026-12-14): planned, built and tested in the private repo; here
+  only published (gh-pages 98ee823). Before it, the same day: the demo's falls and the grunt's cut chute (97640b1).
 - **xploders.net** (2026-12-10): the repo moved to `xplodersgame/xploders`; the site is served at
   `https://xploders.net/` (`scripts/build-site.js` writes its `CNAME`; checked by fetching the site from GitHub's
   Pages servers); README, demo and battle page links updated. HTTPS enforced (the user, 2026-12-10): the
