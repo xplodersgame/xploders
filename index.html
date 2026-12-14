@@ -127,11 +127,32 @@
         image-rendering: pixelated;
       }
       /* a weapon reloading: the share of its reload left, shaded from the top */
-      /* the rocket: the primary, always fired by a click or tap, not a choice */
+      /* the primary: fired by every click or tap; its button switches to the next primary */
       #bar .weapons .primary {
         border: 2px solid #ffc23a;
         border-radius: 6px;
         background: #151826;
+        cursor: pointer;
+      }
+      #bar .weapons .primary canvas[hidden] {
+        display: none;
+      }
+      /* the cycle marker: two pixel arrows chasing round, in the button's top right corner */
+      #bar .weapons .primary .cycle {
+        position: absolute;
+        top: 1px;
+        right: 1px;
+        width: 12px;
+        height: 12px;
+        pointer-events: none;
+        z-index: 1;
+      }
+      #bar .weapons .primary .cycle path {
+        fill: #ffc23a;
+      }
+      #bar .weapons .primary:hover .cycle path,
+      #bar .weapons .primary:focus-visible .cycle path {
+        fill: #fff;
       }
       #bar .weapons > *::after {
         content: '';
@@ -292,6 +313,10 @@
       }
       #hint.on {
         opacity: 1;
+      }
+      #hint .hint-switch {
+        font-size: 14px;
+        color: #ffc23a;
       }
       #bar #app-store .pic {
         position: relative;
@@ -818,7 +843,7 @@
   <body>
     <h1 class="visually-hidden">Xploders: a free pixel-art alien invasion game</h1>
     <canvas id="town" aria-hidden="true"></canvas>
-    <div id="hint" aria-hidden="true"><b>XPLODERS</b><span class="hint-line">Click the sky to fire. Save the town!</span></div>
+    <div id="hint" aria-hidden="true"><b>XPLODERS</b><span class="hint-line">Click the sky to fire. Save the town!</span><span class="hint-switch">Click the rocket below to switch weapons</span></div>
     <div id="sky" role="img" aria-label="Aliens attacking a town; click or tap to fire the chosen weapon at them, hold to keep firing"></div>
     <!-- development only (?dev): the scene, the drop rate, the alien level, a boss and a storm on demand -->
     <div class="controls dev-only">
@@ -850,8 +875,8 @@
     <div id="aim" hidden></div>
     <footer id="bar">
       <span class="play-row">
-      <span class="weapons" role="group" aria-label="Weapons: the rocket, then the secondary to throw">
-        <span id="w-rocket" class="primary" role="img" aria-label="Rocket: every click or tap fires it" title="Rocket: click or tap"></span>
+      <span class="weapons" role="group" aria-label="Weapons: the primary (its button switches it), then the secondary to throw">
+        <button id="w-primary" class="primary" type="button" data-weapon="rocket" aria-label="Primary weapon: Rocket, click or tap. Switch to the Flamethrower" title="Rocket: click or tap. Click to switch to the Flamethrower (Q)"><svg class="cycle" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM7 0h1v1h-1zM1 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1z"/></svg></button>
         <button id="w-jug" type="button" aria-label="Jug-o-BOOM" title="Jug-o-BOOM: right-click, two-finger tap, or drag it to the sky"></button>
         <button id="w-chicken" type="button" aria-label="Chicken" title="Chicken: right-click, two-finger tap, or drag it to the sky"></button>
         <button id="w-cow" type="button" aria-label="Cow" title="Cow: right-click, two-finger tap, or drag it to the sky"></button>
@@ -883,12 +908,16 @@
     </div>
     <dialog id="howto" aria-labelledby="howto-title">
       <h2 id="howto-title">HOW TO PLAY</h2>
-      <p>Click or tap the sky to fire a rocket. Hold to keep firing.</p>
+      <p>Click or tap the sky to fire your main weapon. Hold to keep firing.</p>
+      <p>
+        Click or tap the gold button at the bottom left, or press Q, to switch main weapon: the rocket, the flamethrower,
+        the laser cannon or the assault rifle. The flamethrower and the laser fire for as long as you hold.
+      </p>
       <p>
         Right-click, or tap with two fingers, to throw your secondary weapon: the Jug-o-BOOM, the chicken or the cow.
         Pick it below, or drag one from its button onto the sky.
       </p>
-      <p>Everything takes a moment to arrive, so aim ahead of moving targets.</p>
+      <p>Rockets, rounds and throws take a moment to arrive, so aim ahead of moving targets.</p>
       <p>The speaker button sets the sound's volume; M mutes it.</p>
       <ul>
         <li>The Jug-o-BOOM goes through armour and reaches a bomber.</li>
