@@ -20,7 +20,10 @@ JavaScript ES modules with JSDoc types; `.d.ts` generated from the JSDoc.
   Without the battle build it warns and the root says so; `publish:site` refuses that. `SITE_DIR` builds elsewhere, `--site-only` skips the library build.
 - `npm run publish:site`: builds the site and commits it to the `gh-pages` branch through a temporary worktree.
   Never pushes; pushing `gh-pages` publishes the site at https://xploders.net/ (GitHub Pages deploys from that
-  branch; the site's `CNAME` file sets the domain, so every publish must keep writing it).
+  branch; the site's `CNAME` file sets the domain, so every publish must keep writing it). It needs `BATTLE_DIR`
+  (no default): it rebuilds the battle page in that checkout and refuses one with uncommitted changes or without the
+  battle commit already live, which each publish records in its message (`battle <sha>`; `scripts/battle-guard.js`).
+  `ALLOW_BATTLE_ROLLBACK=1` is for a deliberate rollback only.
 - `npm run build`: esbuild writes `dist/xploders.mjs` (ESM) and `dist/xploders.min.js` (IIFE, global `Xploders`),
   then `tsc` writes `dist/*.d.ts`.
 
