@@ -43,6 +43,8 @@
   runs (about 1 in 70; 2026-12-10), which one unknown: each rerun passed (105 of 105). Seen again (2026-12-11):
   "turning Auto off lets the sky burn out and stops the loop; Clear empties it", right after a long browser run in
   the private repo had loaded the machine; it passed 3 of 3 alone. Likely a timing margin under load.
+- **Then:** launch attention (the user, 2026-12-14), planned in the private repo: a featuring nomination (the user's,
+  in App Store Connect), then a Smart App Banner and a press kit page on the site. Here, only publishing the site.
 - **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
   (the App Store link moved into phase 1 by the user's decision, 2026-12-08)
 
