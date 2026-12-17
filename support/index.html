@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xploders support: contact, purchases, saves and ads</title>
+    <meta name="description" content="Help with Xploders for iPhone and iPad: report a bug or send feedback, restore purchases, refunds, iCloud saves, Game Center and ad choices." />
+    <link rel="canonical" href="https://xploders.net/support/" />
+    <link rel="icon" href="../app-icon.png" type="image/png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Xploders" />
+    <meta property="og:title" content="Xploders support: contact, purchases, saves and ads" />
+    <meta property="og:description" content="Help with Xploders for iPhone and iPad: report a bug or send feedback, restore purchases, refunds, iCloud saves, Game Center and ad choices." />
+    <meta property="og:url" content="https://xploders.net/support/" />
+    <meta property="og:image" content="https://xploders.net/preview.png" />
+    <meta name="theme-color" content="#070D1F" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5865272435231562" crossorigin="anonymous"></script>
+    <style>
+      @font-face {
+        font-family: 'Pixelify Sans';
+        src: url('../pixelify-sans.ttf') format('truetype');
+        font-display: swap;
+      }
+      body {
+        margin: 0;
+        background: #070d1f;
+        color: #e6eaf0;
+        font: 17px/1.65 system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-variant-ligatures: none; /* Pixelify Sans joins fi and fl */
+      }
+      header,
+      main,
+      footer {
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem 1.1rem;
+        padding-top: 1.1rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 2px solid #1d2a4a;
+        font-family: 'Pixelify Sans', system-ui, sans-serif;
+      }
+      header .home {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        color: #ffd45a;
+        font-size: 1.5rem;
+        text-decoration: none;
+        margin-right: auto;
+      }
+      header .home img {
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        image-rendering: pixelated;
+      }
+      header nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem 1rem;
+      }
+      header nav a {
+        color: #e6eaf0;
+        text-decoration: none;
+      }
+      header nav a[aria-current='page'] {
+        color: #3fd0ff;
+        text-decoration: underline;
+        text-underline-offset: 0.3em;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'Pixelify Sans', system-ui, sans-serif;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      h1 {
+        font-size: 2.2rem;
+        margin: 2rem 0 0.5rem;
+      }
+      h2 {
+        margin-top: 2.4rem;
+        color: #ffd45a;
+        font-size: 1.45rem;
+      }
+      h3 {
+        margin: 1.6rem 0 0.4rem;
+        font-size: 1.15rem;
+        color: #9ee6ff;
+      }
+      a {
+        color: #9ecbff;
+      }
+      .lede {
+        font-size: 1.12rem;
+        color: #c9d1e0;
+      }
+      .play {
+        display: inline-block;
+        margin: 0.6rem 0 0.4rem;
+        padding: 0.6rem 1.4rem;
+        border: 2px solid #ffd45a;
+        border-radius: 6px;
+        background: #ffd45a;
+        color: #070d1f;
+        font: 600 1.15rem 'Pixelify Sans', system-ui, sans-serif;
+        text-decoration: none;
+      }
+      .play:hover,
+      .play:focus-visible {
+        background: #ffe48f;
+      }
+      .play-again {
+        margin-top: 2.5rem;
+        padding: 1.2rem 1.25rem;
+        border: 2px solid #1d2a4a;
+        border-radius: 8px;
+        background: #0b1430;
+        text-align: center;
+      }
+      .play-again p {
+        margin: 0 0 0.4rem;
+      }
+      figure.shot {
+        margin: 1.4rem 0;
+      }
+      figure.shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 2px solid #1d2a4a;
+        border-radius: 8px;
+      }
+      figure.shot figcaption {
+        margin-top: 0.4rem;
+        color: #9aa3b5;
+        font-size: 0.92rem;
+      }
+      table.matchups {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0;
+      }
+      .matchups th,
+      .matchups td {
+        padding: 0.55rem 0.6rem;
+        border-bottom: 1px solid #1d2a4a;
+        text-align: left;
+        vertical-align: middle;
+      }
+      .matchups th {
+        color: #9ee6ff;
+        font-family: 'Pixelify Sans', system-ui, sans-serif;
+        font-weight: 600;
+      }
+      .matchups img {
+        height: 34px;
+        width: auto;
+        vertical-align: middle;
+        margin-right: 0.5rem;
+        image-rendering: pixelated;
+      }
+      .card.weapon img {
+        max-height: 7.5rem;
+        width: auto;
+      }
+      .card {
+        display: grid;
+        grid-template-columns: 9rem 1fr;
+        gap: 0 1.25rem;
+        align-items: start;
+        margin: 1.4rem 0;
+        padding: 1rem 1.1rem;
+        border: 2px solid #1d2a4a;
+        border-radius: 8px;
+        background: #0b1430;
+      }
+      .card img {
+        justify-self: center;
+        max-width: 100%;
+        height: auto;
+        image-rendering: pixelated;
+        margin-top: 0.6rem;
+      }
+      .card h3 {
+        margin-top: 0.2rem;
+      }
+      .card p {
+        margin: 0.4rem 0;
+      }
+      .card .counter {
+        color: #ffd45a;
+      }
+      @media (max-width: 34rem) {
+        .card {
+          grid-template-columns: 1fr;
+        }
+      }
+      dt {
+        font-weight: 700;
+        margin-top: 1.3rem;
+        color: #9ee6ff;
+      }
+      dd {
+        margin: 0.3rem 0 0;
+      }
+      footer {
+        margin-top: 3rem;
+        padding-top: 1rem;
+        padding-bottom: 2.5rem;
+        border-top: 2px solid #1d2a4a;
+        color: #9aa3b5;
+        font-size: 0.92rem;
+      }
+      footer a {
+        color: #9aa3b5;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="home" href="../"><img src="../app-icon.png" alt="" width="30" height="30" />XPLODERS</a>
+      <nav aria-label="Pages">
+          <a href="../">Play</a>
+          <a href="../guide/">Guide</a>
+          <a href="../aliens/">Aliens</a>
+          <a href="../about/">About</a>
+          <a href="../faq/">FAQ</a>
+          <a href="../support/" aria-current="page">Support</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Xploders support</h1>
+      <p class="lede">
+        Help with Xploders for iPhone and iPad, and with the free browser game on this site. If your question isn't
+        answered here or in the <a href="../faq/">FAQ</a>, get in touch: we read everything.
+      </p>
+
+      <h2 id="contact">Contact us</h2>
+      <dl>
+        <dt>Report a bug or send feedback</dt>
+        <dd>
+          Open an issue on <a href="https://github.com/xplodersgame/feedback/issues/new/choose">GitHub</a>: pick a bug
+          report, feedback or a press request, and fill in the short form. Issues there are public, so others can see
+          and add to them, and you need a free GitHub account to post. Please don't put anything personal in one, such
+          as your email address or purchase details.
+        </dd>
+
+        <dt>Anything private</dt>
+        <dd>
+          For a purchase, anything personal, or a press request that can't be public, write to
+          <a href="mailto:dave@luxel.tech">dave@luxel.tech</a>. Tell us your device, its iOS or iPadOS version, and what
+          happened.
+        </dd>
+      </dl>
+
+      <h2>Purchases</h2>
+      <dl>
+        <dt>I bought Remove Ads or gems on another device. How do I get them back?</dt>
+        <dd>
+          On the title screen, open the Gem shop and tap Restore Purchases at the bottom. Use the same Apple Account you
+          bought with. Remove Ads and the other things you own come back; gems already in your save follow it through
+          iCloud (see below).
+        </dd>
+
+        <dt>A purchase went through, but I didn't get it</dt>
+        <dd>
+          First try Restore Purchases in the Gem shop. If it still isn't there, write to us with the date and what you
+          bought: we can't see your payment, but we will help work out what happened.
+        </dd>
+
+        <dt>How do I ask for a refund?</dt>
+        <dd>
+          Purchases are made through the App Store, so refunds are handled by Apple, not by us: ask for one at
+          <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.
+        </dd>
+      </dl>
+
+      <h2>Saves and devices</h2>
+      <dl>
+        <dt>Which devices does the game run on?</dt>
+        <dd>
+          iPhone and iPad with iOS or iPadOS 17 or newer, including Apple's foldable iPhone Duo, open or folded.
+        </dd>
+
+        <dt>How do I carry my progress to another iPhone or iPad?</dt>
+        <dd>
+          The game saves to your own iCloud account on iOS and iPadOS 26 or newer. Sign in to iCloud with the same
+          Apple Account on both devices and your progress, gems and upgrades follow you. Your settings stay on each
+          device.
+        </dd>
+
+        <dt>Settings says "iCloud not reached: your save is kept on this device"</dt>
+        <dd>
+          The game couldn't reach iCloud, for example while offline or when you aren't signed in to iCloud in your
+          device's Settings. Your progress is safe on the device. On iOS and iPadOS 17 to 25 the game always saves on
+          the device only.
+        </dd>
+
+        <dt>My achievements and scores don't show up</dt>
+        <dd>
+          They go through Game Center: sign in to Game Center in your device's Settings, then open the game again.
+        </dd>
+      </dl>
+
+      <h2>Ads and privacy</h2>
+      <dl>
+        <dt>How do I change my ad choices in the game?</dt>
+        <dd>
+          Where the law asks for your consent to ads, Ad privacy choices in the game's Settings opens Google's consent
+          form again. Whether ads may use your device's advertising identifier is set in your device's Settings, under
+          Privacy &amp; Security, Tracking.
+        </dd>
+
+        <dt>How do I stop the ads between levels?</dt>
+        <dd>
+          Buy Remove Ads in the Gem shop: it takes them away for good, on every device with your Apple Account. Ads you
+          choose to watch, for a continue or a bonus, stay available.
+        </dd>
+
+        <dt>What do you know about me?</dt>
+        <dd>
+          Nothing: we run no accounts or servers of our own. The <a href="../privacy/">privacy page</a> explains what
+          Google and Apple handle, and how to see or delete it.
+        </dd>
+      </dl>
+
+      <h2>The browser game</h2>
+      <p>
+        The game on the front page needs only a modern browser. If it doesn't start, reload the page; if the sound is
+        missing, click or tap once (browsers keep pages quiet until then) and check the speaker button in the bottom
+        row. The <a href="../guide/">game guide</a> explains the controls.
+      </p>
+      <div class="play-again">
+        <p>The aliens are still coming.</p>
+        <a class="play" href="../">PLAY XPLODERS FREE</a>
+      </div>
+    </main>
+    <footer>
+      <p>
+        Xploders is made by <a href="https://luxel.tech/#productions">Luxel Productions</a>. Created by
+        Winux Nomacs (<a href="https://winuxnomacs.com">winuxnomacs.com</a>). <a href="../privacy/">Privacy</a>
+      </p>
+    </footer>
+  </body>
+</html>
